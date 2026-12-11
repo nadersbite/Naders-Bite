@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Naders BITE</title>
+        <style>
+            div.nav {
+                margin: 0px;
+                background-color: #0e0e0e;
+                width: 100%;
+                height: 150px;
+                position: fixed;
+                top: 0px;
+                left: 0px;
+                z-index: 10;
+            }
+            body {
+                margin: 0px;
+                background-color: #0e0e0e;
+            }
+            main {
+                padding-top: 150px;
+            }
+            p.navtitle {
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 30px;
+                margin: 0px;
+                padding-top: 30px;
+                padding-left: 60px;
+                font-weight: bolder;
+                letter-spacing: 1px;
+                color: #f5efe6;
+            }
+            p.navtitle2 {
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 30px;
+                margin: 0px;
+                padding-top: 0px;
+                padding-left: 75px;
+                font-weight: bolder;
+                letter-spacing: 1px;
+                color: #f5efe6;
+            }
+            ul.na {
+                display: flex;
+                margin: 0px;
+                padding: 0px;
+                padding-right: 60px;
+                list-style: none;
+                position: absolute;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                top: 50%;
+            }
+            a {
+                color: #f5efe6;
+                text-decoration: none;
+            }
+            ul.na a:hover {
+                color: rgb(215, 203, 184);
+            }
+            li.na {
+                font-family: Arial, Helvetica, sans-serif;
+                padding: 0px 20px;
+                color: #f5efe6;
+                font-size: 19px;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+            button.cog {
+                position: absolute;
+                right: 70px;
+                top: 60px;
+                transform: translate(-50%);
+                background: none;
+                border: none;
+                color: #f5efe6;
+                cursor: pointer;
+                transform: rotate(90deg);
+            }
+            a.login {
+                font-family: Arial, Helvetica, sans-serif;
+                position: absolute;
+                right: 130px;
+                top: 57px;
+                border: 2px solid #f5efe6;
+                padding: 8px 16px;
+                font-size: 15px;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+            a.login:hover {
+                background-color: #f5efe6;
+                color: #0e0e0e;
+            }
+            p.pagetitle {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 30px;
+                font-weight: bolder;
+                padding-left: 8%;
+                padding-top: 60px;
+                letter-spacing: 8px;
+                word-spacing: 10px;
+            }
+            p.pagesub {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 15px;
+                padding-left: 8%;
+                padding-top: 15px;
+                padding-bottom: 40px;
+                letter-spacing: 8px;
+                word-spacing: 10px;
+            }
+            p.sectiontitle {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 22px;
+                font-weight: bolder;
+                letter-spacing: 4px;
+                padding-bottom: 20px;
+            }
+            p.text {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 17px;
+                line-height: 28px;
+                padding-bottom: 15px;
+            }
+            div.wrap {
+                padding: 0px 8%;
+            }
+            button.btn {
+                font-family: Arial, Helvetica, sans-serif;
+                background-color: #f5efe6;
+                color: #0e0e0e;
+                border: none;
+                padding: 14px 28px;
+                font-size: 15px;
+                font-weight: bold;
+                letter-spacing: 1px;
+                cursor: pointer;
+            }
+            button.btn:hover {
+                background-color: rgb(215, 203, 184);
+            }
+            input.field {
+                font-family: Arial, Helvetica, sans-serif;
+                width: 100%;
+                box-sizing: border-box;
+                background-color: #0e0e0e;
+                border: 2px solid #2b2b2b;
+                color: #f5efe6;
+                padding: 12px;
+                font-size: 15px;
+            }
+            input.search {
+                font-family: Arial, Helvetica, sans-serif;
+                width: 300px;
+                background-color: #0e0e0e;
+                border: 2px solid #f5efe6;
+                color: #f5efe6;
+                padding: 12px;
+                font-size: 15px;
+            }
+            div.footer {
+                margin-top: 80px;
+                border-top: 1px solid #2b2b2b;
+                padding: 40px 8%;
+            }
+            p.footlinks {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 15px;
+                letter-spacing: 1px;
+                padding-bottom: 15px;
+            }
+            p.footlinks a {
+                padding-right: 30px;
+            }
+            p.footcopy {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                font-size: 13px;
+                color: rgb(215, 203, 184);
+            }
+            div.grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 30px;
+                padding: 0px 8%;
+            }
+            div.card {
+                background-color: #1a1a1a;
+                padding-bottom: 20px;
+            }
+            div.card:hover {
+                background-color: #262626;
+            }
+            div.cardimg {
+                height: 200px;
+                background-color: #2b2b2b;
+            }
+            p.cardname {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 20px;
+                font-weight: bolder;
+                letter-spacing: 1px;
+                padding: 20px 20px 0px 20px;
+            }
+            p.cardinfo {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                font-size: 15px;
+                padding: 10px 20px 0px 20px;
+                color: rgb(215, 203, 184);
+            }
+            div.dinnerwrap {
+                display: flex;
+                gap: 40px;
+                padding: 0px 8% 60px 8%;
+            }
+            div.dinnerfilter {
+                width: 300px;
+                background-color: #1a1a1a;
+                padding: 30px;
+            }
+            p.filterlabel {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 15px;
+                font-weight: bold;
+                padding: 15px 0px 10px 0px;
+            }
+            button.chip {
+                font-family: Arial, Helvetica, sans-serif;
+                background: none;
+                border: 2px solid #f5efe6;
+                color: #f5efe6;
+                padding: 8px 14px;
+                margin: 0px 8px 8px 0px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+            button.chip:hover {
+                background-color: #f5efe6;
+                color: #0e0e0e;
+            }
+            div.dinnerpick {
+                width: 100%;
+                background-color: #1a1a1a;
+                padding: 30px;
+            }
+            div.pickimg {
+                height: 300px;
+                background-color: #2b2b2b;
+            }
+            p.pickname {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 30px;
+                font-weight: bolder;
+                letter-spacing: 4px;
+                padding: 25px 0px 10px 0px;
+            }
+            p.pickinfo {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                font-size: 15px;
+                color: rgb(215, 203, 184);
+                padding-bottom: 25px;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="nav">
+                <p class="navtitle"><a href="Home.html">Naders</a></p><br>
+                <p class="navtitle2"><a href="Home.html">Bite</a></p>
+
+                <ul class="na">
+                    <li class="na"><a href="Home.html">Home</a></li>
+                    <li class="na"><a href="MyStory.html">My Story</a></li>
+                    <li class="na"><a href="Cuisines.html">Cuisines</a></li>
+                    <li class="na"><a href="Recipes.html">Recipes</a></li>
+                    <li class="na"><a href="DinnerTonight.html">Dinner Tonight</a></li>
+                </ul>
+                <a class="login" href="Login.html">Login / Sign Up</a>
+                <a href="Settings.html"><button class="cog"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cog preview-icon"><path d="M11 10.27 7 3.34"/><path d="m11 13.73-4 6.93"/><path d="M12 22v-2"/><path d="M12 2v2"/><path d="M14 12h8"/><path d="m17 20.66-1-1.73"/><path d="m17 3.34-1 1.73"/><path d="M2 12h2"/><path d="m20.66 17-1.73-1"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m3.34 7 1.73 1"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/></svg></button></a>
+            </div>
+        </header>
+        <main>
+            <p class="pagetitle">Dinner Tonight</p>
+            <p class="pagesub">Tell us how much time you have</p>
+            <div class="dinnerwrap">
+                <div class="dinnerfilter">
+                    <p class="sectiontitle">Filters</p>
+                    <p class="filterlabel">Time</p>
+                    <button class="chip">15 min</button><button class="chip">30 min</button><button class="chip">45 min</button>
+                    <p class="filterlabel">Budget</p>
+                    <button class="chip">Under RM 10</button><button class="chip">Under RM 20</button>
+                    <p class="filterlabel">Mood</p>
+                    <button class="chip">Spicy</button><button class="chip">Comfort</button><button class="chip">Light</button>
+                </div>
+                <div class="dinnerpick">
+                    <div class="pickimg"></div>
+                    <p class="pickname">Nasi Lemak</p>
+                    <p class="pickinfo">Malaysian  40 min  RM 8  Serves 2</p>
+                    <a href="NasiLemak.html"><button class="btn">View Recipe</button></a>
+                    <button class="btn">Shuffle</button>
+                </div>
+            </div>
+            <div class="wrap">
+                <p class="sectiontitle">Or try these</p>
+            </div>
+            <div class="grid">
+                <a href="Ramen.html">
+                    <div class="card">
+                        <div class="cardimg"></div>
+                        <p class="cardname">Shoyu Ramen</p>
+                        <p class="cardinfo">Japanese  30 min</p>
+                    </div>
+                </a>
+                <a href="Margherita.html">
+                    <div class="card">
+                        <div class="cardimg"></div>
+                        <p class="cardname">Margherita Pizza</p>
+                        <p class="cardinfo">Italian  45 min</p>
+                    </div>
+                </a>
+                <a href="ButterChicken.html">
+                    <div class="card">
+                        <div class="cardimg"></div>
+                        <p class="cardname">Butter Chicken</p>
+                        <p class="cardinfo">Indian  50 min</p>
+                    </div>
+                </a>
+            </div>
+        </main>
+        <footer>
+            <div class="footer">
+                <p class="footlinks"><a href="Restaurants.html">Restaurants</a><a href="StreetFood.html">Street Food</a><a href="Rewards.html">Rewards</a><a href="Leaderboard.html">Leaderboard</a><a href="Contact.html">Contact</a></p>
+                <p class="footcopy">Naders Bite</p>
+            </div>
+        </footer>
+    </body>
+</html>

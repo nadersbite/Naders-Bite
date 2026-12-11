@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Nasi Lemak | Naders Bite</title>
+        <style>
+            body {
+                margin: 0px;
+                background-color: #0e0e0e;
+                font-family: Arial, Helvetica, sans-serif;
+                color: #f5efe6;
+            }
+            p {
+                margin: 0px;
+            }
+            a {
+                color: #f5efe6;
+                text-decoration: none;
+            }
+            div.navbar {
+                background-color: #0e0e0e;
+                width: 100%;
+                height: 150px;
+                position: fixed;
+                top: 0px;
+                left: 0px;
+                z-index: 10;
+                box-sizing: border-box;
+                border-bottom: 1px solid #2b2b2b;
+                box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.7);
+            }
+            p.name1 {
+                font-size: 30px;
+                font-weight: bolder;
+                letter-spacing: 1px;
+                padding-top: 30px;
+                padding-left: 60px;
+            }
+            p.name2 {
+                font-size: 30px;
+                font-weight: bolder;
+                letter-spacing: 1px;
+                padding-left: 75px;
+            }
+            ul.menu {
+                display: flex;
+                margin: 0px;
+                padding: 0px;
+                list-style: none;
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+            }
+            ul.menu li {
+                white-space: nowrap;
+                padding: 0px 22px;
+                font-size: 16px;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+            ul.menu a:hover {
+                color: rgb(215, 203, 184);
+            }
+            a.login {
+                position: absolute;
+                right: 130px;
+                top: 57px;
+                border: 2px solid #f5efe6;
+                padding: 8px 16px;
+                font-size: 15px;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+            a.login:hover {
+                background-color: #f5efe6;
+                color: #0e0e0e;
+            }
+            a.settings {
+                position: absolute;
+                right: 70px;
+                top: 60px;
+                transform: rotate(90deg);
+                color: #f5efe6;
+                cursor: pointer;
+            }
+
+            div.recpage {
+                margin-top: 150px;
+                padding: 50px 8% 0px 8%;
+                max-width: 1100px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            p.crumbs {
+                font-size: 14px;
+                color: #9b9b9b;
+                padding-bottom: 18px;
+            }
+            p.crumbs a:hover {
+                color: rgb(215, 203, 184);
+            }
+            p.headline {
+                font-size: 48px;
+                font-weight: bolder;
+            }
+            p.subline {
+                font-size: 17px;
+                line-height: 26px;
+                color: #d8d2c8;
+                padding: 14px 0px 30px 0px;
+                max-width: 700px;
+            }
+            div.recmain {
+                display: flex;
+                gap: 40px;
+            }
+            div.recpic {
+                flex: 1;
+                min-height: 340px;
+                background-color: #2b2b2b;
+                background-image: url(Images/Placeholder.jpg);
+                background-size: cover;
+                background-position: center;
+            }
+            div.recinfo {
+                width: 300px;
+                background-color: #1a1a1a;
+                padding: 10px 24px;
+                align-self: flex-start;
+            }
+            div.row {
+                display: flex;
+                justify-content: space-between;
+                padding: 14px 0px;
+                border-bottom: 1px solid #2b2b2b;
+                font-size: 15px;
+            }
+            div.row:last-child {
+                border-bottom: none;
+            }
+            div.row span.label {
+                color: #9b9b9b;
+            }
+            div.row span.value {
+                font-weight: bold;
+                text-align: right;
+            }
+            div.row div.rating {
+                margin: 0px;
+            }
+            span.starback {
+                color: #444444;
+            }
+            span.starfront {
+                position: absolute;
+                left: 0px;
+                top: 0px;
+                overflow: hidden;
+                white-space: nowrap;
+                color: #f5b83d;
+            }
+            div.rating {
+                position: relative;
+                display: inline-block;
+                font-size: 16px;
+                line-height: 16px;
+                letter-spacing: 2px;
+            }
+            div.recbody {
+                display: flex;
+                gap: 60px;
+                padding-top: 50px;
+                align-items: flex-start;
+            }
+            div.ingbox {
+                width: 340px;
+                flex-shrink: 0;
+            }
+            p.subhead {
+                font-size: 24px;
+                font-weight: bold;
+                padding-bottom: 16px;
+                color: rgb(215, 203, 184);
+            }
+            ul.ingredients {
+                list-style: none;
+                padding-left: 0px;
+            }
+            ul.ingredients li {
+                padding: 10px 0px;
+                border-bottom: 1px solid #2b2b2b;
+                font-size: 16px;
+                line-height: 22px;
+                color: #d8d2c8;
+            }
+            div.methodbox {
+                flex: 1;
+            }
+            ol.method {
+                padding-left: 22px;
+            }
+            ol.method li {
+                padding: 0px 0px 18px 6px;
+                font-size: 16px;
+                line-height: 25px;
+                color: #d8d2c8;
+            }
+            ol.method li::marker {
+                color: rgb(215, 203, 184);
+                font-weight: bold;
+            }
+            div.reviews {
+                display: flex;
+                gap: 60px;
+                margin-top: 50px;
+                padding-top: 40px;
+                border-top: 1px solid #2b2b2b;
+                align-items: flex-start;
+            }
+            div.revlist {
+                flex: 1;
+            }
+            div.revtop {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                padding-bottom: 10px;
+            }
+            div.revtop p.subhead {
+                padding-bottom: 0px;
+            }
+            div.revtop div.rating {
+                margin: 0px;
+            }
+            p.revstatic {
+                font-size: 13px;
+                color: #9b9b9b;
+                padding-bottom: 4px;
+            }
+            div.review {
+                padding: 18px 0px;
+                border-bottom: 1px solid #2b2b2b;
+            }
+            p.revname {
+                font-size: 16px;
+                font-weight: bold;
+                padding-bottom: 6px;
+            }
+            div.review div.rating {
+                margin: 0px 0px 8px 0px;
+                font-size: 14px;
+                line-height: 14px;
+            }
+            p.revtext {
+                font-size: 15px;
+                line-height: 23px;
+                color: #d8d2c8;
+            }
+            div.revform {
+                width: 340px;
+                flex-shrink: 0;
+                background-color: #1a1a1a;
+                padding: 24px;
+                box-sizing: border-box;
+            }
+            div.revform label.revlabel {
+                display: block;
+                font-size: 14px;
+                color: #9b9b9b;
+                padding-bottom: 6px;
+            }
+            div.revform input.revname {
+                width: 100%;
+                box-sizing: border-box;
+                background-color: #0e0e0e;
+                border: 1px solid #444444;
+                color: #f5efe6;
+                padding: 10px;
+                font-size: 15px;
+                font-family: Arial;
+                margin-bottom: 18px;
+            }
+            div.revform textarea.revbox {
+                width: 100%;
+                box-sizing: border-box;
+                height: 120px;
+                background-color: #0e0e0e;
+                border: 1px solid #444444;
+                color: #f5efe6;
+                padding: 10px;
+                font-size: 15px;
+                font-family: Arial;
+                margin-bottom: 18px;
+                resize: vertical;
+            }
+            div.starpick {
+                display: flex;
+                flex-direction: row-reverse;
+                justify-content: flex-end;
+                margin-bottom: 18px;
+            }
+            div.starpick input {
+                display: none;
+            }
+            div.starpick label {
+                font-size: 30px;
+                line-height: 30px;
+                color: #444444;
+                cursor: pointer;
+                padding-right: 4px;
+            }
+            div.starpick input:checked ~ label {
+                color: #f5b83d;
+            }
+            div.starpick label:hover,
+            div.starpick label:hover ~ label {
+                color: #f5b83d;
+            }
+            button.revbtn {
+                background-color: rgb(215, 203, 184);
+                color: #0e0e0e;
+                border: none;
+                border-radius: 10px;
+                padding: 12px 24px;
+                font-size: 15px;
+                font-weight: bold;
+                font-family: Arial;
+                cursor: pointer;
+            }
+            p.revnote {
+                font-size: 13px;
+                color: #9b9b9b;
+                padding-top: 14px;
+            }
+            p.revnote a {
+                color: rgb(215, 203, 184);
+                text-decoration: underline;
+            }
+            a.backlink {
+                display: inline-block;
+                margin-top: 30px;
+                color: rgb(215, 203, 184);
+                font-size: 16px;
+            }
+            a.backlink:hover {
+                text-decoration: underline;
+            }
+            div.pagespace {
+                height: 40px;
+            }
+            div.bottom {
+                background-color: #2b2b2b;
+                padding: 50px 8% 55px 8%;
+            }
+            div.bottomrow {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 40px;
+            }
+            p.footername {
+                font-size: 28px;
+                font-weight: bolder;
+                letter-spacing: 1px;
+                padding-bottom: 14px;
+            }
+            p.bottomtext {
+                font-size: 15px;
+                line-height: 26px;
+                max-width: 640px;
+                padding-bottom: 20px;
+            }
+            div.links {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                row-gap: 10px;
+                font-size: 14px;
+            }
+            div.links span {
+                padding-right: 14px;
+            }
+            div.links a {
+                border-left: 1px solid #777777;
+                padding: 0px 14px;
+            }
+            div.links a:hover {
+                color: rgb(215, 203, 184);
+            }
+            div.social {
+                display: flex;
+                gap: 14px;
+            }
+            a.icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 54px;
+                height: 54px;
+                border: 2px solid #f5efe6;
+                border-radius: 50%;
+            }
+            a.icon:hover {
+                background-color: #f5efe6;
+                color: #0e0e0e;
+            }
+
+            @media (max-width: 1500px) {
+                div.navbar {
+                    height: 130px;
+                }
+                div.navbar br {
+                    display: none;
+                }
+                p.name1 {
+                    display: inline-block;
+                    padding-top: 25px;
+                    padding-left: 40px;
+                }
+                p.name2 {
+                    display: inline-block;
+                    padding-top: 25px;
+                    padding-left: 8px;
+                }
+                ul.menu {
+                    left: 0px;
+                    top: 85px;
+                    transform: none;
+                    width: 100%;
+                    justify-content: center;
+                }
+                ul.menu li {
+                    padding: 0px 20px;
+                    font-size: 17px;
+                }
+                a.login {
+                    top: 22px;
+                    right: 90px;
+                }
+                a.settings {
+                    top: 24px;
+                    right: 40px;
+                }
+                div.recpage {
+                    margin-top: 130px;
+                }
+            }
+            @media (max-width: 1050px) {
+                div.navbar {
+                    height: 150px;
+                }
+                ul.menu {
+                    flex-wrap: wrap;
+                    row-gap: 6px;
+                    padding: 0px 3%;
+                    box-sizing: border-box;
+                }
+                div.recpage {
+                    margin-top: 150px;
+                }
+            }
+            @media (max-width: 900px) {
+                div.recmain {
+                    flex-direction: column;
+                }
+                div.recpic {
+                    min-height: 260px;
+                    flex: none;
+                }
+                div.recinfo {
+                    width: auto;
+                    align-self: stretch;
+                }
+                div.recbody {
+                    flex-direction: column;
+                    gap: 40px;
+                }
+                div.ingbox {
+                    width: 100%;
+                }
+                div.reviews {
+                    flex-direction: column;
+                    gap: 40px;
+                }
+                div.revform {
+                    width: 100%;
+                }
+                p.headline {
+                    font-size: 38px;
+                }
+                div.bottomrow {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+            }
+            @media (max-width: 600px) {
+                ul.menu li {
+                    padding: 0px 10px;
+                    font-size: 13px;
+                    letter-spacing: 0px;
+                }
+                a.login {
+                    right: 60px;
+                    padding: 6px 10px;
+                    font-size: 13px;
+                }
+                a.settings {
+                    right: 12px;
+                }
+                p.headline {
+                    font-size: 32px;
+                }
+                p.footername {
+                    font-size: 24px;
+                }
+                a.icon {
+                    width: 48px;
+                    height: 48px;
+                }
+            }
+            @media (max-width: 380px) {
+                p.name2 {
+                    font-size: 17px;
+                }
+                a.login {
+                    right: 48px;
+                    padding: 5px 7px;
+                    font-size: 11px;
+                    letter-spacing: 0px;
+                }
+                a.settings {
+                    right: 8px;
+                }
+            }
+            input:focus, textarea:focus, button:focus {
+                outline: none;
+            }
+            ul.menu a, a.login, a.settings, a.icon, div.links a, p.crumbs a, a.backlink, button.revbtn {
+                transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+            }
+
+            ul.menu li, a.login, a.settings {
+                transition: color 0.2s, background-color 0.2s, border-color 0.2s, transform 0.2s;
+            }
+            ul.menu li:hover, a.login:hover {
+                transform: translateY(-3px);
+            }
+            a.settings:hover {
+                transform: rotate(90deg) translateX(-3px);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="navbar">
+            <p class="name1"><a href="Home.html">Naders</a></p><br>
+            <p class="name2"><a href="Home.html">Bite</a></p>
+
+            <ul class="menu">
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="Recipes.html">Recipes</a></li>
+                <li><a href="Featured.html">Featured</a></li>
+                <li><a href="Leaderboard.html">Leaderboard</a></li>
+                <li><a href="MyStory.html">About Us</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+            <a class="login" href="Login.html">Login / Sign Up</a>
+            <a class="settings" href="Settings.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 10.27 7 3.34"/><path d="m11 13.73-4 6.93"/><path d="M12 22v-2"/><path d="M12 2v2"/><path d="M14 12h8"/><path d="m17 20.66-1-1.73"/><path d="m17 3.34-1 1.73"/><path d="M2 12h2"/><path d="m20.66 17-1.73-1"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m3.34 7 1.73 1"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/></svg></a>
+        </div>
+
+        <div class="recpage">
+            <p class="crumbs"><a href="Recipes.html">Recipes</a> &gt; <a href="Malaysian.html">Malaysian</a> &gt; <a href="Breakfast.html">Breakfast</a></p>
+            <p class="headline">Nasi Lemak</p>
+            <p class="subline">Malaysia's national dish. Rice cooked in coconut milk, with sambal, crispy anchovies, egg, peanuts and cucumber.</p>
+
+            <div class="recmain">
+                <div class="recpic" style="background-image: url(Images/NasiLemak.jpg), url(Images/Placeholder.jpg)"></div>
+                <div class="recinfo">
+                    <div class="row"><span class="label">Prep</span><span class="value">30 min</span></div>
+                    <div class="row"><span class="label">Cook</span><span class="value">30 min</span></div>
+                    <div class="row"><span class="label">Serves</span><span class="value">4</span></div>
+                    <div class="row"><span class="label">Rating</span><div class="rating"><span class="starback">★★★★★</span><span class="starfront" style="width: 80%">★★★★★</span></div></div>
+                    <div class="row"><span class="label">Cuisine</span><span class="value">Malaysian</span></div>
+                    <div class="row"><span class="label">Meal</span><span class="value">Breakfast</span></div>
+                    <div class="row"><span class="label">Tags</span><span class="value">Street Food, Student</span></div>
+                </div>
+            </div>
+
+            <div class="recbody">
+                <div class="ingbox">
+                    <p class="subhead">Ingredients</p>
+                    <ul class="ingredients">
+                        <li>2 cups rice</li>
+                        <li>1 1/4 cups water</li>
+                        <li>3/4 cup coconut milk</li>
+                        <li>1 tsp salt</li>
+                        <li>3 pandan leaves, knotted</li>
+                        <li>4 shallots</li>
+                        <li>1 garlic clove</li>
+                        <li>8 dried chillies, soaked</li>
+                        <li>1 tsp belacan</li>
+                        <li>1 cup dried anchovies (ikan bilis)</li>
+                        <li>1 red onion, sliced</li>
+                        <li>Tamarind pulp, soaked in 1 cup water</li>
+                        <li>2 tbsp sugar</li>
+                        <li>2 hard-boiled eggs</li>
+                        <li>1 cup roasted peanuts</li>
+                        <li>1 cucumber, sliced</li>
+                    </ul>
+                </div>
+                <div class="methodbox">
+                    <p class="subhead">Method</p>
+                    <ol class="method">
+                        <li>Rinse the rice and cook it with the water, coconut milk, salt and pandan leaves.</li>
+                        <li>Blend the shallots, garlic, chillies and belacan into a paste.</li>
+                        <li>Fry the anchovies in oil until crisp and take them out.</li>
+                        <li>Cook the paste in 2 tbsp of the oil until fragrant. Add the onion, tamarind water, sugar and salt and simmer until thick.</li>
+                        <li>Stir half of the anchovies into the sambal.</li>
+                        <li>Serve the rice with sambal, the rest of the anchovies, egg, peanuts and cucumber.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="reviews">
+                <div class="revlist">
+                    <div class="revtop">
+                        <p class="subhead">Reviews</p>
+                        <div class="rating"><span class="starback">★★★★★</span><span class="starfront" style="width: 80%">★★★★★</span></div>
+                    </div>
+                    <p class="revstatic">The reviews below are all static made up by me to show how reviews would look like</p>
+                    <div class="review">
+                        <p class="revname">Builderman_2009x</p>
+                        <div class="rating"><span class="starback">★★★★★</span><span class="starfront" style="width: 100%">★★★★★</span></div>
+                        <p class="revtext">Thanks for the recipe!!!! I love this site&lt;3</p>
+                    </div>
+                    <div class="review">
+                        <p class="revname">Yasmin Aziz</p>
+                        <div class="rating"><span class="starback">★★★★★</span><span class="starfront" style="width: 100%">★★★★★</span></div>
+                        <p class="revtext">Holyyyyy tasty as heck I recommend</p>
+                    </div>
+                    <div class="review">
+                        <p class="revname">Nadia</p>
+                        <div class="rating"><span class="starback">★★★★★</span><span class="starfront" style="width: 80%">★★★★★</span></div>
+                        <p class="revtext">I like it!</p>
+                    </div>
+                    <div class="review">
+                        <p class="revname">higuys29_</p>
+                        <div class="rating"><span class="starback">★★★★★</span><span class="starfront" style="width: 80%">★★★★★</span></div>
+                        <p class="revtext">This took soooo long but it was worth it at least</p>
+                    </div>
+                </div>
+
+                <div class="revform">
+                    <p class="subhead">Write a review</p>
+                    <label class="revlabel" for="revname">Your name</label>
+                    <input class="revname" type="text" id="revname" placeholder="Your name">
+                    <label class="revlabel">Your rating</label>
+                    <div class="starpick">
+                        <input type="radio" name="stars" id="s5"><label for="s5">★</label>
+                        <input type="radio" name="stars" id="s4"><label for="s4">★</label>
+                        <input type="radio" name="stars" id="s3"><label for="s3">★</label>
+                        <input type="radio" name="stars" id="s2"><label for="s2">★</label>
+                        <input type="radio" name="stars" id="s1"><label for="s1">★</label>
+                    </div>
+                    <label class="revlabel" for="revbox">Your review</label>
+                    <textarea class="revbox" id="revbox" placeholder="What did you think of it?"></textarea>
+                    <button class="revbtn" type="button">Post review</button>
+                    <p class="revnote">You need to <a href="Login.html">log in</a> to post a review.</p>
+                </div>
+            </div>
+
+            <a class="backlink" href="Malaysian.html">&lt; Back to Malaysian recipes</a>
+        </div>
+
+        <div class="pagespace"></div>
+
+        <div class="bottom">
+            <div class="bottomrow">
+                <div class="bottomleft">
+                    <p class="footername">Naders Bite</p>
+                    <p class="bottomtext">A recipe sharing platform for food lovers. Share your recipes, review restaurants and street food, and earn points you can swap for grocery and restaurant vouchers.</p>
+                    <div class="links">
+                        <span>&copy; 2026 Naders Bite</span>
+                        <a href="MyStory.html">About Us</a>
+                        <a href="Contact.html">Contact</a>
+                        <a href="Notice.html">Terms of Use</a>
+                        <a href="Notice.html">Privacy Policy</a>
+                    </div>
+                </div>
+                <div class="social">
+                <a class="icon" href="Notice.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+                <a class="icon" href="Notice.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                <a class="icon" href="Notice.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+                <a class="icon" href="Notice.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
