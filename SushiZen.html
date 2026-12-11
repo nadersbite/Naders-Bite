@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Naders BITE</title>
+        <style>
+            div.nav {
+                margin: 0px;
+                background-color: #0e0e0e;
+                width: 100%;
+                height: 150px;
+                position: fixed;
+                top: 0px;
+                left: 0px;
+                z-index: 10;
+            }
+            body {
+                margin: 0px;
+                background-color: #0e0e0e;
+            }
+            main {
+                padding-top: 150px;
+            }
+            p.navtitle {
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 30px;
+                margin: 0px;
+                padding-top: 30px;
+                padding-left: 60px;
+                font-weight: bolder;
+                letter-spacing: 1px;
+                color: #f5efe6;
+            }
+            p.navtitle2 {
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 30px;
+                margin: 0px;
+                padding-top: 0px;
+                padding-left: 75px;
+                font-weight: bolder;
+                letter-spacing: 1px;
+                color: #f5efe6;
+            }
+            ul.na {
+                display: flex;
+                margin: 0px;
+                padding: 0px;
+                padding-right: 60px;
+                list-style: none;
+                position: absolute;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                top: 50%;
+            }
+            a {
+                color: #f5efe6;
+                text-decoration: none;
+            }
+            ul.na a:hover {
+                color: rgb(215, 203, 184);
+            }
+            li.na {
+                font-family: Arial, Helvetica, sans-serif;
+                padding: 0px 20px;
+                color: #f5efe6;
+                font-size: 19px;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+            button.cog {
+                position: absolute;
+                right: 70px;
+                top: 60px;
+                transform: translate(-50%);
+                background: none;
+                border: none;
+                color: #f5efe6;
+                cursor: pointer;
+                transform: rotate(90deg);
+            }
+            a.login {
+                font-family: Arial, Helvetica, sans-serif;
+                position: absolute;
+                right: 130px;
+                top: 57px;
+                border: 2px solid #f5efe6;
+                padding: 8px 16px;
+                font-size: 15px;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+            a.login:hover {
+                background-color: #f5efe6;
+                color: #0e0e0e;
+            }
+            p.pagetitle {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 30px;
+                font-weight: bolder;
+                padding-left: 8%;
+                padding-top: 60px;
+                letter-spacing: 8px;
+                word-spacing: 10px;
+            }
+            p.pagesub {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 15px;
+                padding-left: 8%;
+                padding-top: 15px;
+                padding-bottom: 40px;
+                letter-spacing: 8px;
+                word-spacing: 10px;
+            }
+            p.sectiontitle {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 22px;
+                font-weight: bolder;
+                letter-spacing: 4px;
+                padding-bottom: 20px;
+            }
+            p.text {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 17px;
+                line-height: 28px;
+                padding-bottom: 15px;
+            }
+            div.wrap {
+                padding: 0px 8%;
+            }
+            button.btn {
+                font-family: Arial, Helvetica, sans-serif;
+                background-color: #f5efe6;
+                color: #0e0e0e;
+                border: none;
+                padding: 14px 28px;
+                font-size: 15px;
+                font-weight: bold;
+                letter-spacing: 1px;
+                cursor: pointer;
+            }
+            button.btn:hover {
+                background-color: rgb(215, 203, 184);
+            }
+            input.field {
+                font-family: Arial, Helvetica, sans-serif;
+                width: 100%;
+                box-sizing: border-box;
+                background-color: #0e0e0e;
+                border: 2px solid #2b2b2b;
+                color: #f5efe6;
+                padding: 12px;
+                font-size: 15px;
+            }
+            input.search {
+                font-family: Arial, Helvetica, sans-serif;
+                width: 300px;
+                background-color: #0e0e0e;
+                border: 2px solid #f5efe6;
+                color: #f5efe6;
+                padding: 12px;
+                font-size: 15px;
+            }
+            div.footer {
+                margin-top: 80px;
+                border-top: 1px solid #2b2b2b;
+                padding: 40px 8%;
+            }
+            p.footlinks {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 15px;
+                letter-spacing: 1px;
+                padding-bottom: 15px;
+            }
+            p.footlinks a {
+                padding-right: 30px;
+            }
+            p.footcopy {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                font-size: 13px;
+                color: rgb(215, 203, 184);
+            }
+            div.scorebox {
+                display: flex;
+                gap: 60px;
+                margin: 0px 8%;
+                padding: 40px;
+                background-color: #1a1a1a;
+            }
+            p.bigscore {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 80px;
+                font-weight: bolder;
+            }
+            p.scoreinfo {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                font-size: 15px;
+                color: rgb(215, 203, 184);
+            }
+            div.bars {
+                width: 100%;
+            }
+            div.barrow {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                padding-bottom: 10px;
+            }
+            p.barlabel {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 15px;
+                width: 60px;
+            }
+            div.bar {
+                width: 100%;
+                height: 12px;
+                background-color: #2b2b2b;
+            }
+            div.fill {
+                height: 12px;
+                background-color: #f5efe6;
+            }
+            div.reviewcolumns {
+                display: flex;
+                gap: 40px;
+                padding: 40px 8% 0px 8%;
+            }
+            div.reviewlist {
+                width: 65%;
+            }
+            div.review {
+                background-color: #1a1a1a;
+                padding: 25px;
+                margin-bottom: 20px;
+            }
+            p.reviewer {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                color: #f5efe6;
+                font-size: 17px;
+                font-weight: bolder;
+                padding-bottom: 5px;
+            }
+            p.reviewscore {
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0px;
+                font-size: 13px;
+                color: rgb(215, 203, 184);
+                padding-bottom: 12px;
+            }
+            div.details {
+                width: 35%;
+                background-color: #1a1a1a;
+                padding: 30px;
+                height: 100%;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="nav">
+                <p class="navtitle"><a href="Home.html">Naders</a></p><br>
+                <p class="navtitle2"><a href="Home.html">Bite</a></p>
+
+                <ul class="na">
+                    <li class="na"><a href="Home.html">Home</a></li>
+                    <li class="na"><a href="MyStory.html">My Story</a></li>
+                    <li class="na"><a href="Cuisines.html">Cuisines</a></li>
+                    <li class="na"><a href="Recipes.html">Recipes</a></li>
+                    <li class="na"><a href="DinnerTonight.html">Dinner Tonight</a></li>
+                </ul>
+                <a class="login" href="Login.html">Login / Sign Up</a>
+                <a href="Settings.html"><button class="cog"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cog preview-icon"><path d="M11 10.27 7 3.34"/><path d="m11 13.73-4 6.93"/><path d="M12 22v-2"/><path d="M12 2v2"/><path d="M14 12h8"/><path d="m17 20.66-1-1.73"/><path d="m17 3.34-1 1.73"/><path d="M2 12h2"/><path d="m20.66 17-1.73-1"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m3.34 7 1.73 1"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/></svg></button></a>
+            </div>
+        </header>
+        <main>
+            <p class="pagetitle">Sushi Zen</p>
+            <p class="pagesub">Bukit Bintang  Japanese  RM 25 to RM 50</p>
+            <div class="scorebox">
+                <div>
+                    <p class="bigscore">4.2</p>
+                    <p class="scoreinfo">from 86 reviews</p>
+                </div>
+                <div class="bars">
+                    <div class="barrow"><p class="barlabel">5 star</p><div class="bar"><div class="fill" style="width: 50%"></div></div></div>
+                    <div class="barrow"><p class="barlabel">4 star</p><div class="bar"><div class="fill" style="width: 30%"></div></div></div>
+                    <div class="barrow"><p class="barlabel">3 star</p><div class="bar"><div class="fill" style="width: 12%"></div></div></div>
+                    <div class="barrow"><p class="barlabel">2 star</p><div class="bar"><div class="fill" style="width: 5%"></div></div></div>
+                    <div class="barrow"><p class="barlabel">1 star</p><div class="bar"><div class="fill" style="width: 3%"></div></div></div>
+                </div>
+            </div>
+            <div class="reviewcolumns">
+                <div class="reviewlist">
+                    <p class="sectiontitle">Reviews</p>
+                    <div class="review">
+                        <p class="reviewer">Farid</p>
+                        <p class="reviewscore">Rated 4 out of 5</p>
+                        <p class="text">Fresh salmon and fair prices for the area. The miso soup was a bit salty.</p>
+                    </div>
+                    <div class="review">
+                        <p class="reviewer">Priya</p>
+                        <p class="reviewscore">Rated 5 out of 5</p>
+                        <p class="text">The lunch set is the best deal. Quiet and clean.</p>
+                    </div>
+                    <div class="review">
+                        <p class="reviewer">Hafiz</p>
+                        <p class="reviewscore">Rated 3 out of 5</p>
+                        <p class="text">Good food but we waited 30 minutes on a weekend.</p>
+                    </div>
+                </div>
+                <div class="details">
+                    <p class="sectiontitle">Details</p>
+                    <p class="text">Hours: 11 AM to 10 PM</p>
+                    <p class="text">Price: RM 25 to RM 50</p>
+                    <p class="text">Must try: Lunch set</p>
+                    <p class="text">Address: Bukit Bintang, Kuala Lumpur</p>
+                    <a href="Login.html"><button class="btn">Write a Review</button></a>
+                </div>
+            </div>
+        </main>
+        <footer>
+            <div class="footer">
+                <p class="footlinks"><a href="Restaurants.html">Restaurants</a><a href="StreetFood.html">Street Food</a><a href="Rewards.html">Rewards</a><a href="Leaderboard.html">Leaderboard</a><a href="Contact.html">Contact</a></p>
+                <p class="footcopy">Naders Bite</p>
+            </div>
+        </footer>
+    </body>
+</html>

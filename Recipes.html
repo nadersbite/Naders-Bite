@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Recipes | Naders Bite</title>
+        <style>
+            body {
+                margin: 0px;
+                background-color: #0e0e0e;
+                font-family: Arial, Helvetica, sans-serif;
+                color: #f5efe6;
+            }
+            p {
+                margin: 0px;
+            }
+            a {
+                color: #f5efe6;
+                text-decoration: none;
+            }
+            div.navbar {
+                background-color: #0e0e0e;
+                width: 100%;
+                height: 150px;
+                position: fixed;
+                top: 0px;
+                left: 0px;
+                z-index: 10;
+                box-sizing: border-box;
+                border-bottom: 1px solid #2b2b2b;
+                box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.7);
+            }
+            p.name1 {
+                font-size: 30px;
+                font-weight: bolder;
+                letter-spacing: 1px;
+                padding-top: 30px;
+                padding-left: 60px;
+            }
+            p.name2 {
+                font-size: 30px;
+                font-weight: bolder;
+                letter-spacing: 1px;
+                padding-left: 75px;
+            }
+            ul.menu {
+                display: flex;
+                margin: 0px;
+                padding: 0px;
+                list-style: none;
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+            }
+            ul.menu li {
+                white-space: nowrap;
+                padding: 0px 22px;
+                font-size: 16px;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+            ul.menu a:hover {
+                color: rgb(215, 203, 184);
+            }
+            a.login {
+                position: absolute;
+                right: 130px;
+                top: 57px;
+                border: 2px solid #f5efe6;
+                padding: 8px 16px;
+                font-size: 15px;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+            a.login:hover {
+                background-color: #f5efe6;
+                color: #0e0e0e;
+            }
+            a.settings {
+                position: absolute;
+                right: 70px;
+                top: 60px;
+                transform: rotate(90deg);
+                color: #f5efe6;
+                cursor: pointer;
+            }
+
+            div.rpage {
+                margin-top: 150px;
+                padding: 60px 8% 0px 8%;
+            }
+            p.headline {
+                font-size: 52px;
+                font-weight: bolder;
+                text-align: center;
+                padding-bottom: 14px;
+            }
+            p.subline {
+                text-align: center;
+                font-size: 18px;
+                color: #d8d2c8;
+                padding-bottom: 50px;
+            }
+            div.group {
+                padding-bottom: 50px;
+            }
+            p.grouphead {
+                font-size: 28px;
+                font-weight: bolder;
+                padding-bottom: 22px;
+            }
+            div.tiles {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 22px;
+            }
+            a.tile {
+                position: relative;
+                display: block;
+                height: 200px;
+                border-radius: 10px;
+                overflow: hidden;
+                background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/Placeholder.jpg);
+                background-size: cover;
+                background-position: center;
+                border: 1px solid #2b2b2b;
+            }
+            a.tile:hover {
+                border-color: #f5efe6;
+            }
+            div.tiletext {
+                position: absolute;
+                left: 20px;
+                right: 20px;
+                bottom: 18px;
+            }
+            p.tilename {
+                font-size: 22px;
+                font-weight: bold;
+                padding-bottom: 4px;
+            }
+            p.tilenum {
+                font-size: 14px;
+                color: rgb(215, 203, 184);
+            }
+            div.pagespace {
+                height: 40px;
+            }
+            div.bottom {
+                background-color: #2b2b2b;
+                padding: 50px 8% 55px 8%;
+            }
+            div.bottomrow {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 40px;
+            }
+            p.footername {
+                font-size: 28px;
+                font-weight: bolder;
+                letter-spacing: 1px;
+                padding-bottom: 14px;
+            }
+            p.bottomtext {
+                font-size: 15px;
+                line-height: 26px;
+                max-width: 640px;
+                padding-bottom: 20px;
+            }
+            div.links {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                row-gap: 10px;
+                font-size: 14px;
+            }
+            div.links span {
+                padding-right: 14px;
+            }
+            div.links a {
+                border-left: 1px solid #777777;
+                padding: 0px 14px;
+            }
+            div.links a:hover {
+                color: rgb(215, 203, 184);
+            }
+            div.social {
+                display: flex;
+                gap: 14px;
+            }
+            a.icon {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 54px;
+                height: 54px;
+                border: 2px solid #f5efe6;
+                border-radius: 50%;
+            }
+            a.icon:hover {
+                background-color: #f5efe6;
+                color: #0e0e0e;
+            }
+
+            @media (max-width: 1500px) {
+                div.navbar {
+                    height: 130px;
+                }
+                div.navbar br {
+                    display: none;
+                }
+                p.name1 {
+                    display: inline-block;
+                    padding-top: 25px;
+                    padding-left: 40px;
+                }
+                p.name2 {
+                    display: inline-block;
+                    padding-top: 25px;
+                    padding-left: 8px;
+                }
+                ul.menu {
+                    left: 0px;
+                    top: 85px;
+                    transform: none;
+                    width: 100%;
+                    justify-content: center;
+                }
+                ul.menu li {
+                    padding: 0px 20px;
+                    font-size: 17px;
+                }
+                a.login {
+                    top: 22px;
+                    right: 90px;
+                }
+                a.settings {
+                    top: 24px;
+                    right: 40px;
+                }
+                div.rpage {
+                    margin-top: 130px;
+                }
+            }
+            @media (max-width: 1050px) {
+                div.navbar {
+                    height: 150px;
+                }
+                ul.menu {
+                    flex-wrap: wrap;
+                    row-gap: 6px;
+                    padding: 0px 3%;
+                    box-sizing: border-box;
+                }
+                div.rpage {
+                    margin-top: 150px;
+                }
+            }
+            @media (max-width: 900px) {
+                div.tiles {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+                div.bottomrow {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+            }
+            @media (max-width: 700px) {
+                div.tiles {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 14px;
+                }
+                a.tile {
+                    height: 160px;
+                }
+                div.tiletext {
+                    left: 14px;
+                    right: 14px;
+                    bottom: 14px;
+                }
+                p.tilename {
+                    font-size: 18px;
+                }
+            }
+            @media (max-width: 600px) {
+                ul.menu li {
+                    padding: 0px 10px;
+                    font-size: 13px;
+                    letter-spacing: 0px;
+                }
+                a.login {
+                    right: 60px;
+                    padding: 6px 10px;
+                    font-size: 13px;
+                }
+                a.settings {
+                    right: 12px;
+                }
+                p.headline {
+                    font-size: 34px;
+                }
+                p.grouphead {
+                    font-size: 24px;
+                }
+                p.footername {
+                    font-size: 24px;
+                }
+                a.icon {
+                    width: 48px;
+                    height: 48px;
+                }
+            }
+            @media (max-width: 380px) {
+                p.name2 {
+                    font-size: 17px;
+                }
+                a.login {
+                    right: 48px;
+                    padding: 5px 7px;
+                    font-size: 11px;
+                    letter-spacing: 0px;
+                }
+                a.settings {
+                    right: 8px;
+                }
+            }
+
+            ul.menu a, a.login, a.settings, a.icon, div.links a {
+                transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+            }
+            a.tile {
+                transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+            }
+            a.tile:hover {
+                transform: translateY(-3px);
+            }
+
+            ul.menu li, a.login, a.settings {
+                transition: color 0.2s, background-color 0.2s, border-color 0.2s, transform 0.2s;
+            }
+            ul.menu li:hover, a.login:hover {
+                transform: translateY(-3px);
+            }
+            a.settings:hover {
+                transform: rotate(90deg) translateX(-3px);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="navbar">
+            <p class="name1"><a href="Home.html">Naders</a></p><br>
+            <p class="name2"><a href="Home.html">Bite</a></p>
+
+            <ul class="menu">
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="Recipes.html">Recipes</a></li>
+                <li><a href="Featured.html">Featured</a></li>
+                <li><a href="Leaderboard.html">Leaderboard</a></li>
+                <li><a href="MyStory.html">About Us</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+            <a class="login" href="Login.html">Login / Sign Up</a>
+            <a class="settings" href="Settings.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 10.27 7 3.34"/><path d="m11 13.73-4 6.93"/><path d="M12 22v-2"/><path d="M12 2v2"/><path d="M14 12h8"/><path d="m17 20.66-1-1.73"/><path d="m17 3.34-1 1.73"/><path d="M2 12h2"/><path d="m20.66 17-1.73-1"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m3.34 7 1.73 1"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/></svg></a>
+        </div>
+        <div class="rpage">
+            <p class="headline">Recipes</p>
+            <p class="subline">Pick a category to see its recipes</p>
+
+            <div class="group">
+                <p class="grouphead">By Cuisine</p>
+                <div class="tiles">
+                <a class="tile" href="Malaysian.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/NasiLemak.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Malaysian</p>
+                        <p class="tilenum">15 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="Chinese.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/Dumplings.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Chinese</p>
+                        <p class="tilenum">15 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="Indian.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/ButterChicken.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Indian</p>
+                        <p class="tilenum">15 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="MiddleEastern.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/Shawarma.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Middle Eastern</p>
+                        <p class="tilenum">15 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="Japanese.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/Sushi.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Japanese</p>
+                        <p class="tilenum">15 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="Thai.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/TomYumSoup.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Thai</p>
+                        <p class="tilenum">15 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="Korean.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/KoreanFriedChicken.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Korean</p>
+                        <p class="tilenum">15 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="Western.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/MargheritaPizza.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Western</p>
+                        <p class="tilenum">15 recipes</p>
+                    </div>
+                </a>
+                </div>
+            </div>
+
+            <div class="group">
+                <p class="grouphead">By Meal</p>
+                <div class="tiles">
+                <a class="tile" href="Breakfast.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/RotiCanai.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Breakfast</p>
+                        <p class="tilenum">17 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="Lunch.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/HainaneseChickenRice.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Lunch</p>
+                        <p class="tilenum">27 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="Dinner.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/CharKwayTeow.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Dinner</p>
+                        <p class="tilenum">47 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="Snack.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/Samosa.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Snack</p>
+                        <p class="tilenum">12 recipes</p>
+                    </div>
+                </a>
+                </div>
+            </div>
+
+            <div class="group">
+                <p class="grouphead">By Type</p>
+                <div class="tiles">
+                <a class="tile" href="FastFood.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/Cheeseburger.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Fast Food</p>
+                        <p class="tilenum">6 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="Dessert.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/Cendol.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Dessert</p>
+                        <p class="tilenum">17 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="StudentMeals.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/EggFriedRice.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Student Meals</p>
+                        <p class="tilenum">38 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="Vegetarian.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/PalakPaneer.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Vegetarian</p>
+                        <p class="tilenum">45 recipes</p>
+                    </div>
+                </a>
+                <a class="tile" href="Quick.html" style="background-image: linear-gradient(rgba(14,14,14,0.05), rgba(14,14,14,0.85)), url(Images/MeeGorengMamak.jpg), url(Images/Placeholder.jpg)">
+                    <div class="tiletext">
+                        <p class="tilename">Quick</p>
+                        <p class="tilenum">30 recipes</p>
+                    </div>
+                </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pagespace"></div>
+
+        <div class="bottom">
+            <div class="bottomrow">
+                <div class="bottomleft">
+                    <p class="footername">Naders Bite</p>
+                    <p class="bottomtext">A recipe sharing platform for food lovers. Share your recipes, review restaurants and street food, and earn points you can swap for grocery and restaurant vouchers.</p>
+                    <div class="links">
+                        <span>&copy; 2026 Naders Bite</span>
+                        <a href="MyStory.html">About Us</a>
+                        <a href="Contact.html">Contact</a>
+                        <a href="Notice.html">Terms of Use</a>
+                        <a href="Notice.html">Privacy Policy</a>
+                    </div>
+                </div>
+                <div class="social">
+                <a class="icon" href="Notice.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+                <a class="icon" href="Notice.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                <a class="icon" href="Notice.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+                <a class="icon" href="Notice.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
